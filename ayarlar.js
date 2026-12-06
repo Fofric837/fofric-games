@@ -1,13 +1,3 @@
-/* =====================================================================
-   FOFRIC837 GAMES - AYARLAR DOSYASI
-   Sitede değiştireceğin her şey SADECE burada.
-   Değiştir, kaydet, bu klasörü Vercel'e tekrar yükle. Bitti.
-
-   - Link boş ("") ise buton "YAKINDA" olur.
-   - Yeni oyun eklemek için bir { ... }, satırını kopyalayıp alta yapıştır.
-   - Oyun silmek için o { ... }, satırını sil.
-   - Tırnakları ("") ve satır sonundaki virgülleri (,) silme.
-   ===================================================================== */
 window.AYARLAR = {
   title: "Fofric837 Games",
   sub: "Tarayıcıda oynanan oyunlarım. Birini seç ve oyna.",
