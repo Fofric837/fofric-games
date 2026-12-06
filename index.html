@@ -129,11 +129,24 @@ input:focus,textarea:focus{outline:none;border-color:var(--cyan)}
   header{padding-top:46px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* ---- Hesap girişi ---- */
+body.locked .wrap{visibility:hidden}
+#gate{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:rgba(21,15,43,.97)}
+#gate[hidden]{display:none}
+.gbox{width:min(420px,100%);background:var(--bg2);border:2px solid var(--pink);border-radius:22px;padding:28px}
+.gtitle{font-family:var(--disp);font-size:1.7rem;text-shadow:3px 3px 0 var(--pink);margin-bottom:18px}
+.tabs{display:flex;gap:8px}
+.tabs button{flex:1;font:700 .95rem var(--body);color:var(--mute);background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:10px;cursor:pointer}
+.tabs button.on{color:#1a0f33;background:var(--amber);border-color:var(--amber)}
+#who{display:none}
+body.user #who{display:block}
 </style>
 </head>
-<body>
+<body class="locked">
 
 <div class="bar">
+  <button id="who" type="button" title="Hesaptan çıkış yap"></button>
   <button id="login" type="button" aria-label="Yönetici girişi">🔒 Yönetici</button>
   <button class="adm" id="siteCfg" type="button">✏️ Başlık / Alt yazı</button>
   <button class="adm" id="export" type="button">📤 Dışa aktar</button>
@@ -225,6 +238,26 @@ input:focus,textarea:focus{outline:none;border-color:var(--cyan)}
     </div>
   </form>
 </dialog>
+
+<div id="gate" hidden>
+  <div class="gbox">
+    <div class="gtitle">Fofric837 Games</div>
+    <div class="tabs">
+      <button id="tLogin" class="on" type="button">Giriş yap</button>
+      <button id="tReg" type="button">Kayıt ol</button>
+    </div>
+    <label for="aUser">Kullanıcı adı</label>
+    <input id="aUser" maxlength="20" autocomplete="username" autocapitalize="none">
+    <label for="aPass">Şifre</label>
+    <input id="aPass" type="password" autocomplete="current-password">
+    <div id="ageRow" hidden>
+      <label for="aAge">Yaş</label>
+      <input id="aAge" type="number" min="5" max="120" inputmode="numeric">
+    </div>
+    <div class="err" id="aErr"></div>
+    <div class="row"><button class="b-save" id="aGo" type="button" style="width:100%">Giriş yap</button></div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -384,6 +417,53 @@ $("#reset").onclick = ()=>{
   if(!confirm("Tüm ayarlar varsayılana dönsün mü? (Şifren silinmez)")) return;
   localStorage.removeItem(KEY_CFG); cfg = clone(DEFAULTS); render(); toast("Sıfırlandı");
 };
+
+/* ---- hesap sistemi ---- */
+const KEY_TOKEN = "f837_token";
+let regMode = false;
+async function api(body){
+  try{
+    const r = await fetch("/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    return await r.json();
+  }catch(e){ return {ok:false,error:"Sunucuya ulaşılamadı, internetini kontrol et."}; }
+}
+function setMode(reg){
+  regMode = reg;
+  $("#tLogin").classList.toggle("on",!reg); $("#tReg").classList.toggle("on",reg);
+  $("#ageRow").hidden = !reg;
+  $("#aGo").textContent = reg ? "Kayıt ol" : "Giriş yap";
+  $("#aPass").autocomplete = reg ? "new-password" : "current-password";
+  $("#aErr").textContent = "";
+}
+function enter(user){
+  document.body.classList.remove("locked"); document.body.classList.add("user");
+  $("#gate").hidden = true; $("#who").textContent = "👤 " + user.username + " (çıkış)";
+}
+function showGate(){
+  document.body.classList.add("locked"); document.body.classList.remove("user");
+  $("#gate").hidden = false; $("#aPass").value = "";
+}
+$("#tLogin").onclick = ()=>setMode(false);
+$("#tReg").onclick = ()=>setMode(true);
+async function submitAuth(){
+  const body = { action: regMode?"register":"login", username:$("#aUser").value, password:$("#aPass").value };
+  if(regMode) body.age = $("#aAge").value;
+  $("#aGo").disabled = true; $("#aErr").textContent = "";
+  const r = await api(body);
+  $("#aGo").disabled = false;
+  if(!r.ok){ $("#aErr").textContent = r.error || "Bir hata oldu."; return; }
+  try{ localStorage.setItem(KEY_TOKEN, r.token); }catch(e){}
+  enter(r.user); toast(regMode ? "Hesap oluşturuldu" : "Hoş geldin " + r.user.username);
+}
+$("#aGo").onclick = submitAuth;
+$("#gate").addEventListener("keydown",e=>{ if(e.key==="Enter") submitAuth(); });
+$("#who").onclick = ()=>{ try{ localStorage.removeItem(KEY_TOKEN); }catch(e){} showGate(); toast("Çıkış yapıldı"); };
+(async function boot(){
+  let t=null; try{ t = localStorage.getItem(KEY_TOKEN); }catch(e){}
+  if(!t){ showGate(); return; }
+  const r = await api({action:"me",token:t});
+  if(r.ok) enter(r.user); else { try{ localStorage.removeItem(KEY_TOKEN); }catch(e){} showGate(); }
+})();
 
 render();
 </script>
