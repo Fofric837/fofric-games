@@ -35,14 +35,14 @@ window.AYARLAR = {
       "name": "BillardsPlay",
       "desc": "Kafana göre bilardo oyna, takıl, eğlen, kazan. \nMobil❌",
       "link": "https://billardsplay.vercel.app/",
-      "ver": "v1.0.0 Beta",
+      "ver": "v1.1.0 Beta",
       "emoji": "🎱"
     },
     {
       "name": "Mahalle Sim",
       "desc": "Mahalle simülatörü: Mahallede hayatına başlayıp geliştiğin açık dünya oyunu.\nMobil ❌",
       "link": "https://mahalle-sim-omega.vercel.app/",
-      "ver": "v1.1.0 Beta",
+      "ver": "v1.2.0 Beta",
       "emoji": "🏘️"
     }
   ]
