@@ -63,6 +63,8 @@ h1{
 .mob.yes{border-color:var(--ok);color:var(--ok)}
 .mob.no{border-color:var(--pink);color:var(--pink)}
 .txt p{white-space:pre-line}
+.st.active{border-color:var(--cyan);color:var(--cyan)}
+.st.final{border-color:var(--amber);color:var(--amber)}
 .seg{display:flex;gap:8px}
 .seg button{flex:1;font:700 .95rem var(--body);color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px;cursor:pointer}
 .seg button.on{background:var(--amber);color:#1a0f33;border-color:var(--amber)}
@@ -194,6 +196,12 @@ body.user #who{display:block}
       <button type="button" data-m="1">✅ Evet</button>
       <button type="button" data-m="0">❌ Hayır</button>
       <button type="button" data-m="">Gösterme</button>
+    </div>
+    <label>Geliştirme durumu</label>
+    <div class="seg" id="gStat">
+      <button type="button" data-s="active">🔄 Güncelleme geliyor</button>
+      <button type="button" data-s="final">🏁 Final sürüm</button>
+      <button type="button" data-s="">Gösterme</button>
     </div>
     <label for="gEmoji">Simge (emoji)</label>
     <input id="gEmoji" maxlength="4" placeholder="🎮" autocomplete="off">
@@ -327,7 +335,7 @@ function render(){
         <div class="txt">
           <h2>${esc(g.name)}</h2>
           <p>${esc(g.desc)}</p>
-          <div class="tags"><span class="ver" style="margin-top:0">${esc(g.ver||"—")}</span>${g.mobile===true?'<span class="mob yes">Mobil✅</span>':g.mobile===false?'<span class="mob no">Mobil❌</span>':''}</div>
+          <div class="tags"><span class="ver" style="margin-top:0">${esc(g.ver||"—")}</span>${g.mobile===true?'<span class="mob yes">Mobil✅</span>':g.mobile===false?'<span class="mob no">Mobil❌</span>':''}${g.status==="active"?'<span class="mob st active">🔄 Güncelleme geliyor</span>':g.status==="final"?'<span class="mob st final">🏁 Final sürüm · güncelleme yok</span>':''}</div>
         </div>
       </div>
       ${btn}
@@ -370,14 +378,16 @@ $("#pw").addEventListener("keydown",e=>{ if(e.key==="Enter") doLogin(); });
 $("#logout").onclick = ()=>{ admin=false; try{ sessionStorage.removeItem(KEY_SESSION); }catch(e){} render(); toast("Çıkış yapıldı"); };
 
 /* ---- oyun ayarı ---- */
-let editing = -1, mobSel = null;
+let editing = -1, mobSel = null, statSel = null;
+function paintStat(){ document.querySelectorAll("#gStat button").forEach(b=>b.classList.toggle("on", b.dataset.s===(statSel||""))); }
+$("#gStat").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; statSel = b.dataset.s||null; paintStat(); });
 function paintMob(){ document.querySelectorAll("#gMob button").forEach(b=>b.classList.toggle("on", (b.dataset.m==="1"&&mobSel===true)||(b.dataset.m==="0"&&mobSel===false)||(b.dataset.m===""&&mobSel===null))); }
 $("#gMob").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; mobSel = b.dataset.m==="1"?true:b.dataset.m==="0"?false:null; paintMob(); });
 $("#list").addEventListener("click",e=>{
   const b = e.target.closest(".cfg"); if(!b || !admin) return;
   editing = +b.dataset.i; const g = cfg.games[editing];
   $("#gameDlgTitle").textContent = `${editing+1}. oyun ayarları`;
-  $("#gName").value=g.name; $("#gDesc").value=g.desc; $("#gLink").value=g.link; $("#gVer").value=g.ver; $("#gEmoji").value=g.emoji; mobSel = g.mobile===true?true:g.mobile===false?false:null; paintMob();
+  $("#gName").value=g.name; $("#gDesc").value=g.desc; $("#gLink").value=g.link; $("#gVer").value=g.ver; $("#gEmoji").value=g.emoji; mobSel = g.mobile===true?true:g.mobile===false?false:null; paintMob(); statSel = (g.status==="active"||g.status==="final")?g.status:null; paintStat();
   $("#gErr").textContent=""; $("#gameDlg").showModal();
 });
 $("#gSave").onclick = ()=>{
@@ -385,7 +395,7 @@ $("#gSave").onclick = ()=>{
   if(!name){ $("#gErr").textContent="Oyun adı boş olamaz."; return; }
   const raw = $("#gLink").value.trim();
   if(raw && !safeUrl(raw)){ $("#gErr").textContent="Link geçerli değil. Örnek: https://oyunum.vercel.app"; return; }
-  cfg.games[editing] = { name, desc:$("#gDesc").value.trim(), link: raw ? safeUrl(raw) : "", ver:$("#gVer").value.trim(), emoji:$("#gEmoji").value.trim()||"🎮", mobile:mobSel };
+  cfg.games[editing] = { name, desc:$("#gDesc").value.trim(), link: raw ? safeUrl(raw) : "", ver:$("#gVer").value.trim(), emoji:$("#gEmoji").value.trim()||"🎮", mobile:mobSel, status:statSel };
   saveCfg(); render(); $("#gameDlg").close(); toast("Kaydedildi");
 };
 
@@ -424,7 +434,7 @@ $("#ioOk").onclick = async ()=>{
     if(!c || !Array.isArray(c.games) || !c.games.length) throw 0;
     cfg = {
       title:String(c.title||DEFAULTS.title), sub:String(c.sub||""), foot:String(c.foot||""),
-      games:c.games.map((g,i)=>({name:String(g.name||"Oyun "+(i+1)),desc:String(g.desc||""),link:g.link?safeUrl(g.link):"",ver:String(g.ver||""),emoji:String(g.emoji||"🎮"),mobile:g.mobile===true?true:g.mobile===false?false:null}))
+      games:c.games.map((g,i)=>({name:String(g.name||"Oyun "+(i+1)),desc:String(g.desc||""),link:g.link?safeUrl(g.link):"",ver:String(g.ver||""),emoji:String(g.emoji||"🎮"),mobile:g.mobile===true?true:g.mobile===false?false:null,status:(g.status==="active"||g.status==="final")?g.status:null}))
     };
     saveCfg(); render(); $("#ioDlg").close(); toast("Yüklendi");
   }catch(e){ $("#ioErr").textContent="Metin geçerli değil: oyun listeli ayar verisi olmalı."; }
