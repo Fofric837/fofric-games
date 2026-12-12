@@ -1,4 +1,3 @@
-
 window.AYARLAR = {
   "title": "By Fofric837",
   "sub": "Tarayıcıda oynanan oyunlarım. Birini seç ve oyna.",
@@ -10,7 +9,8 @@ window.AYARLAR = {
       "link": "https://playwars-63fg.vercel.app/",
       "ver": "v1.2.0 Beta",
       "emoji": "🔫",
-      "mobile": false,
+      "image": "images/playwars.webp",
+      "mobile": true,
       "status": "active"
     },
     {
@@ -19,8 +19,9 @@ window.AYARLAR = {
       "link": "https://velocity-fofric837.vercel.app/",
       "ver": "v1.2.9 Beta",
       "emoji": "🏎️",
+      "image": "images/velocity.webp",
       "mobile": false,
-      "status": "active"
+      "status": "final"
     },
     {
       "name": "Futbollab",
@@ -28,6 +29,7 @@ window.AYARLAR = {
       "link": "https://futbollabcom-64zy-fofric837.vercel.app/",
       "ver": "v1.3.6 Final Sürüm",
       "emoji": "⚽",
+      "image": "images/futbollab.webp",
       "mobile": true,
       "status": "final"
     },
@@ -37,6 +39,7 @@ window.AYARLAR = {
       "link": "https://shadow-isle.vercel.app/",
       "ver": "v1.2.0 Final Sürüm",
       "emoji": "🌲",
+      "image": "images/shadowisle.webp",
       "mobile": false,
       "status": "final"
     },
@@ -46,6 +49,7 @@ window.AYARLAR = {
       "link": "https://billardsplay.vercel.app/",
       "ver": "v1.2.0 Beta",
       "emoji": "🎱",
+      "image": "images/billardsplay.webp",
       "mobile": true,
       "status": "active"
     },
@@ -55,6 +59,7 @@ window.AYARLAR = {
       "link": "https://mahalle-sim-omega.vercel.app/",
       "ver": "v1.2.0 Beta",
       "emoji": "🏘️",
+      "image": "images/mahalle-sim.webp",
       "mobile": false,
       "status": "active"
     },
@@ -64,6 +69,7 @@ window.AYARLAR = {
       "link": "https://mss-my-summer-soccer.vercel.app/",
       "ver": "v1.2.1 Beta",
       "emoji": "⚽",
+      "image": "images/mss.webp",
       "mobile": false,
       "status": "active"
     }
