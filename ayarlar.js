@@ -1,3 +1,4 @@
+
 window.AYARLAR = {
   "title": "By Fofric837",
   "sub": "Tarayıcıda oynanan oyunlarım. Birini seç ve oyna.",
@@ -54,6 +55,15 @@ window.AYARLAR = {
       "link": "https://mahalle-sim-omega.vercel.app/",
       "ver": "v1.2.0 Beta",
       "emoji": "🏘️",
+      "mobile": false,
+      "status": "active"
+    },
+    {
+      "name": "MSS - My Summer Soccer",
+      "desc": "Gösteri maçları yap, kazan, eğlen keyfini çıkar.",
+      "link": "https://mss-my-summer-soccer.vercel.app/",
+      "ver": "v1.2.1 Beta",
+      "emoji": "⚽",
       "mobile": false,
       "status": "active"
     }
