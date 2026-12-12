@@ -9,7 +9,8 @@ window.AYARLAR = {
       "link": "https://playwars-63fg.vercel.app/",
       "ver": "v1.2.0 Beta",
       "emoji": "🔫",
-      "mobile": false
+      "mobile": false,
+      "status": "active"
     },
     {
       "name": "VeloCity",
@@ -17,23 +18,26 @@ window.AYARLAR = {
       "link": "https://velocity-fofric837.vercel.app/",
       "ver": "v1.2.0 Beta",
       "emoji": "🏎️",
-      "mobile": false
+      "mobile": false,
+      "status": "active"
     },
     {
       "name": "Futbollab",
-      "desc": "Antrenman modu, kaleci ve yıldız oyuncularla futbol oyna.\n(Geliştirme Kapatıldı Final Sürüm)",
+      "desc": "Antrenman modu, kaleci ve yıldız oyuncularla futbol oyna.",
       "link": "https://futbollabcom-64zy-fofric837.vercel.app/",
       "ver": "v1.3.6 Final Sürüm",
       "emoji": "⚽",
-      "mobile": true
+      "mobile": true,
+      "status": "final"
     },
     {
       "name": "ShadowIsle",
-      "desc": "Adada hayatta kal: craft yap, inşa et, yamyamlardan kaç. (Geliştirme Kapatıldı Final Sürüm)",
+      "desc": "Adada hayatta kal: craft yap, inşa et, yamyamlardan kaç.",
       "link": "https://shadow-isle.vercel.app/",
       "ver": "v1.2.0 Final Sürüm",
       "emoji": "🌲",
-      "mobile": false
+      "mobile": false,
+      "status": "final"
     },
     {
       "name": "BillardsPlay",
@@ -41,7 +45,8 @@ window.AYARLAR = {
       "link": "https://billardsplay.vercel.app/",
       "ver": "v1.1.0 Beta",
       "emoji": "🎱",
-      "mobile": false
+      "mobile": true,
+      "status": "active"
     },
     {
       "name": "Mahalle Sim",
@@ -49,7 +54,8 @@ window.AYARLAR = {
       "link": "https://mahalle-sim-omega.vercel.app/",
       "ver": "v1.2.0 Beta",
       "emoji": "🏘️",
-      "mobile": false
+      "mobile": false,
+      "status": "active"
     }
   ]
 };
