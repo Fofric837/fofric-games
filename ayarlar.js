@@ -14,9 +14,9 @@ window.AYARLAR = {
     },
     {
       "name": "VeloCity",
-      "desc": "Gerçekçi fizikle BMW, Mercedes, Lamborghini gibi araçlar ile drift keyfini yaşa.",
+      "desc": "Gerçekçi fizikle BMW, Mercedes, Lamborghini gibi araçlar ile drift keyfini yaşa.\n\n(New Update)",
       "link": "https://velocity-fofric837.vercel.app/",
-      "ver": "v1.2.0 Beta",
+      "ver": "v1.2.9 Beta",
       "emoji": "🏎️",
       "mobile": false,
       "status": "active"
@@ -41,9 +41,9 @@ window.AYARLAR = {
     },
     {
       "name": "BillardsPlay",
-      "desc": "Kafana göre bilardo oyna, takıl, eğlen, kazan.",
+      "desc": "Kafana göre bilardo oyna, takıl, eğlen, kazan.\n\n(New Update)",
       "link": "https://billardsplay.vercel.app/",
-      "ver": "v1.1.0 Beta",
+      "ver": "v1.2.0 Beta",
       "emoji": "🎱",
       "mobile": true,
       "status": "active"
