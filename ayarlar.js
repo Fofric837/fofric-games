@@ -26,7 +26,7 @@ window.AYARLAR = {
     },
     {
       "name": "ShadowIsle",
-      "desc": "Adada hayatta kal: craft yap, inşa et, yamyamlardan kaç. (Geliştirme Kapatıldı Fİnal Sürüm)\nMobil❌",
+      "desc": "Adada hayatta kal: craft yap, inşa et, yamyamlardan kaç. (Geliştirme Kapatıldı Final Sürüm)\nMobil❌",
       "link": "https://shadow-isle.vercel.app/",
       "ver": "v1.2.0 Final Sürüm",
       "emoji": "🌲"
