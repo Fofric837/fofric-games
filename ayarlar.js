@@ -72,6 +72,16 @@ window.AYARLAR = {
       "image": "images/mss.webp",
       "mobile": false,
       "status": "active"
+    },
+    {
+      "name": "ShadowIsle 2",
+      "desc": "Daha Gerçekçi...",
+      "link": "",
+      "ver": "v1.0.0 Beta",
+      "emoji": "❓",
+      "image": "",
+      "mobile": false,
+      "status": "active"
     }
   ]
 };
