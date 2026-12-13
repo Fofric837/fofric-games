@@ -15,9 +15,9 @@ window.AYARLAR = {
     },
     {
       "name": "VeloCity",
-      "desc": "Gerçekçi fizikle BMW, Mercedes, Lamborghini gibi araçlar ile drift keyfini yaşa.\n\n(New Update)",
+      "desc": "Gerçekçi fizikle BMW, Mercedes, Lamborghini gibi araçlar ile drift keyfini yaşa.",
       "link": "https://velocity-fofric837.vercel.app/",
-      "ver": "v1.2.9 Beta",
+      "ver": "v1.2.9 Final Sürüm",
       "emoji": "🏎️",
       "image": "images/velocity.webp",
       "mobile": false,
@@ -55,13 +55,13 @@ window.AYARLAR = {
     },
     {
       "name": "Mahalle Simülatör",
-      "desc": "Mahalle simülatörü: Mahallede hayatına başlayıp geliştiğin açık dünya oyunu.\n\n(New Mega Update)",
+      "desc": "Mahalle simülatörü: Mahallede hayatına başlayıp geliştiğin açık dünya oyunu.",
       "link": "https://mahalle-sim-omega.vercel.app/",
-      "ver": "v1.3.2 Beta",
+      "ver": "v1.3.2 Final Sürüm",
       "emoji": "🏘️",
       "image": "images/mahalle-sim.webp",
       "mobile": false,
-      "status": "active"
+      "status": "final"
     },
     {
       "name": "MSS - My Summer Soccer",
@@ -78,6 +78,16 @@ window.AYARLAR = {
       "desc": "Daha Gerçekçi...",
       "link": "",
       "ver": "v1.0.0 Beta",
+      "emoji": "❓",
+      "image": "",
+      "mobile": false,
+      "status": "active"
+    },
+    {
+      "name": "Asphalt Zone 1",
+      "desc": "Farklı araçlarla yarışlara katıl, asfaltta yarışarak seviyeni yükselt, para kazan ve daha iyi araçlar satın",
+      "link": "",
+      "ver": "v1.1.0 Beta",
       "emoji": "❓",
       "image": "",
       "mobile": false,
