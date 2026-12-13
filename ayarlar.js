@@ -57,7 +57,7 @@ window.AYARLAR = {
       "name": "Mahalle Simülatör",
       "desc": "Mahalle simülatörü: Mahallede hayatına başlayıp geliştiğin açık dünya oyunu.",
       "link": "https://mahalle-sim-omega.vercel.app/",
-      "ver": "v1.3.0 Beta",
+      "ver": "v1.3.2 Beta",
       "emoji": "🏘️",
       "image": "images/mahalle-sim.webp",
       "mobile": false,
