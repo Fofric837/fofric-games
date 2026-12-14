@@ -86,7 +86,7 @@ window.AYARLAR = {
     },
     {
       "name": "Apex Rush",
-      "desc": "Farklı araçlarla yarışlara katıl, asfaltta yarışarak seviyeni yükselt, para kazan ve daha iyi araçlar satın.",
+      "desc": "Farklı araçlarla yarışlara katıl, asfaltta yarışarak seviyeni yükselt, para kazan ve daha iyi araçlar satın al.",
       "link": "https://apex-fofric837.vercel.app/",
       "ver": "v1.0.0 Final Sürüm",
       "emoji": "🏎️",
